@@ -1,4 +1,4 @@
-# ossie-ideas
+# OSSIE Knowledge Catalog
 
 A scratch space for brainstorming around [Apache Ossie](https://github.com/apache/ossie), the vendor-neutral semantic model spec.
 
