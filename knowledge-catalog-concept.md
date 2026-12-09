@@ -13,10 +13,11 @@ The OSSIE semantic model format works like a catalog. Each platform can hold **m
 | Platform | Catalog examples | What it can add |
 |---|---|---|
 | Databricks | Unity Catalog catalogs and schemas (`catalog.schema.table`), metric views | Tables, columns, data types, and possibly metrics and relationships in metric views |
-| Microsoft Fabric Lakehouse | Lakehouses, often holding shortcuts to Databricks tables; Lakehouse semantic views | The same tables, plus relationships, richer metadata, and DAX |
+| Microsoft Fabric Lakehouse | Lakehouses, often holding shortcuts to Databricks tables | The physical tables and their columns |
+| Fabric Lakehouse semantic view | Semantic views over Lakehouse tables, already in OSSIE format | Relationships, richer metadata, and DAX |
 | Power BI semantic model | One model per reporting area | Renamed columns, relationships, and report-oriented metrics written in DAX |
 
-Converters turn each of these catalogs into its own OSSIE document. The converters already cover Databricks and semantic models. Until now there was no converter for Lakehouses, so a Fabric Lakehouse converter is being built. It reads a Lakehouse through the Fabric API, lists its schemas and tables, maps everything that fits the OSSIE spec into OSSIE objects, and puts everything else in `nonportable_extensions`.
+Converters turn each of these catalogs into its own OSSIE document. Converters already exist for Databricks and for Power BI semantic models. A **Lakehouse semantic view should already be in OSSIE format**, so it does not need converting. What is missing is a converter that connects to a Lakehouse and gets **all of its tables**, then makes them OSSIE. A prototype Fabric Lakehouse converter is being built for exactly that. It reads a Lakehouse through the Fabric API, lists its schemas and tables, maps everything that fits the OSSIE spec into OSSIE objects, and puts everything else in `nonportable_extensions`.
 
 In a typical flow, the data is engineered in Databricks, exposed in a Fabric Lakehouse through a shortcut, enriched in a Lakehouse semantic view, and finally shaped into a Power BI semantic model. Each hop can rename things and add metadata.
 
